@@ -4,12 +4,12 @@
   "description": "Aplikasi Jurnal Mengajar, Presensi 1-Ketuk, dan Leger Nilai Berbasis TP",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f3f6f3",
-  "theme_color": "#2f6b55",
+  "background_color": "#071936",
+  "theme_color": "#0f766e",
   "orientation": "any",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f6b55'/%3E%3Cstop offset='1' stop-color='%234f9278'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='44' fill='url(%23g)'/%3E%3Cpath d='M56 48h64a16 16 0 0 1 16 16v80H72a16 16 0 0 0-16 16V48z' fill='none' stroke='%23ffffff' stroke-width='12' stroke-linejoin='round'/%3E%3Cpath d='M72 80h44M72 106h30' stroke='%23d4efe3' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230f4c5c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='25' fill='none' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='2.5'/%3E%3Cpath d='M30 36c0-5 4-9 9-9h21c6 0 11 4 12 9 1-5 6-9 12-9h15c5 0 9 4 9 9v52c0 4-3 7-7 7H78c-6 0-11 3-14 7-3-4-8-7-14-7H37c-4 0-7-3-7-7V36z' fill='%23ffffff' fill-opacity='0.14' stroke='%23ffffff' stroke-width='5' stroke-linejoin='round'/%3E%3Cline x1='64' y1='35' x2='64' y2='99' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 50h13M42 62h13M42 74h10' stroke='%23d1fae5' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M75 50h14M75 62h14' stroke='%23fef08a' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M84 74l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1z' fill='url(%23gold)'/%3E%3C/svg%3E",
       "sizes": "192x192",
       "type": "image/svg+xml"
     }

@@ -1,13 +1,13 @@
-const CACHE_NAME = 'jurnalku-static-v2';
+const CACHE_NAME = 'jurnalku-static-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/style.css?v=2',
-  './js/config.js?v=2',
-  './js/icons.js?v=2',
-  './js/api.js?v=2',
-  './js/app.js?v=2'
+  './css/style.css?v=3',
+  './js/config.js?v=3',
+  './js/icons.js?v=3',
+  './js/api.js?v=3',
+  './js/app.js?v=3'
 ];
 
 self.addEventListener('install', (e) => {

@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2f6b55" />
   <title>JurnalKu — Manajemen Mengajar Guru</title>
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230f4c5c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='25' fill='none' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='2.5'/%3E%3Cpath d='M30 36c0-5 4-9 9-9h21c6 0 11 4 12 9 1-5 6-9 12-9h15c5 0 9 4 9 9v52c0 4-3 7-7 7H78c-6 0-11 3-14 7-3-4-8-7-14-7H37c-4 0-7-3-7-7V36z' fill='%23ffffff' fill-opacity='0.14' stroke='%23ffffff' stroke-width='5' stroke-linejoin='round'/%3E%3Cline x1='64' y1='35' x2='64' y2='99' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 50h13M42 62h13M42 74h10' stroke='%23d1fae5' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M75 50h14M75 62h14' stroke='%23fef08a' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M84 74l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1z' fill='url(%23gold)'/%3E%3C/svg%3E" />
+  <link id="app-apple-icon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230f4c5c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='25' fill='none' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='2.5'/%3E%3Cpath d='M30 36c0-5 4-9 9-9h21c6 0 11 4 12 9 1-5 6-9 12-9h15c5 0 9 4 9 9v52c0 4-3 7-7 7H78c-6 0-11 3-14 7-3-4-8-7-14-7H37c-4 0-7-3-7-7V36z' fill='%23ffffff' fill-opacity='0.14' stroke='%23ffffff' stroke-width='5' stroke-linejoin='round'/%3E%3Cline x1='64' y1='35' x2='64' y2='99' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 50h13M42 62h13M42 74h10' stroke='%23d1fae5' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M75 50h14M75 62h14' stroke='%23fef08a' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M84 74l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1z' fill='url(%23gold)'/%3E%3C/svg%3E" />
   <link rel="manifest" href="manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
   <style id="dynamic-page-style"></style>
   <!-- Supabase JS SDK v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -17,10 +19,81 @@
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
 </head>
 <body>
-  <!-- Loading Global -->
+  <!-- Splash Screen Awal (Logo Tut Wuri Handayani) -->
+  <div id="splash-screen" class="splash-screen" role="status" aria-label="Memuat JurnalKu">
+    <div class="splash-orb splash-orb-1" aria-hidden="true"></div>
+    <div class="splash-orb splash-orb-2" aria-hidden="true"></div>
+    <div class="splash-inner">
+      <div class="splash-emblem-wrap">
+        <svg class="splash-emblem-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Tut Wuri Handayani">
+  <defs>
+    <linearGradient id="twhBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d6fd6"/>
+      <stop offset="55%" stop-color="#0f4fa8"/>
+      <stop offset="100%" stop-color="#08306b"/>
+    </linearGradient>
+    <linearGradient id="twhGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff3a8"/>
+      <stop offset="48%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="twhWhite" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <filter id="twhShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#041530" flood-opacity="0.38"/>
+    </filter>
+    <path id="twhArc" d="M 42 154 A 80 80 0 0 0 178 154" />
+  </defs>
+
+  <!-- Segilima Dasar Biru Resmi -->
+  <g filter="url(#twhShadow)">
+    <polygon points="110,12 204,80 168,194 52,194 16,80" fill="url(#twhBlue)" stroke="#ffffff" stroke-width="5.5" stroke-linejoin="round"/>
+    <polygon points="110,21 194,83 162,185 58,185 26,83" fill="none" stroke="url(#twhGold)" stroke-width="2.2" stroke-linejoin="round" opacity="0.9"/>
+  </g>
+
+  <!-- Bintang Emas di Puncak -->
+  <polygon points="110,30 114.6,41.6 127,42.3 117.4,50.2 120.5,62.3 110,55.5 99.5,62.3 102.6,50.2 93,42.3 105.4,41.6" fill="url(#twhGold)" stroke="#ffffff" stroke-width="0.9"/>
+
+  <!-- Sayap Garuda Kiri & Kanan (Melambangkan Dinamika Pendidikan) -->
+  <g fill="url(#twhWhite)" stroke="#0c3c82" stroke-width="1.2" stroke-linejoin="round">
+    <!-- Sayap Kiri -->
+    <path d="M107,86 C86,70 59,66 37,77 C48,84 62,88 76,91 C57,91 45,93 38,99 C51,103 66,105 81,105 C65,109 53,113 46,119 C60,121 76,120 91,117 C78,124 68,130 62,137 C79,136 95,131 107,122 Z"/>
+    <!-- Sayap Kanan -->
+    <path d="M113,86 C134,70 161,66 183,77 C172,84 158,88 144,91 C163,91 175,93 182,99 C169,103 154,105 139,105 C155,109 167,113 174,119 C160,121 144,120 129,117 C142,124 152,130 158,137 C141,136 125,131 113,122 Z"/>
+    <!-- Ekor Bawah -->
+    <path d="M98,125 L110,145 L122,125 L116,139 L110,152 L104,139 Z" fill="url(#twhGold)"/>
+  </g>
+
+  <!-- Nyala Obor / Belencong & Buku Terbuka di Tengah -->
+  <path d="M110,63 C117,73 118,82 110,92 C102,82 103,73 110,63 Z" fill="url(#twhGold)"/>
+  <path d="M110,70 C114,76 114,82 110,88 C106,82 106,76 110,70 Z" fill="#fef9c3"/>
+  <!-- Buku Terbuka -->
+  <path d="M84,102 C94,98 103,99 110,104 C117,99 126,98 136,102 L134,122 C125,119 117,120 110,124 C103,120 95,119 86,122 Z" fill="#ffffff" stroke="#0c3c82" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="110" y1="104" x2="110" y2="124" stroke="#0c3c82" stroke-width="2"/>
+  <line x1="91" y1="108" x2="105" y2="110" stroke="#1d6fd6" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="91" y1="114" x2="105" y2="116" stroke="#1d6fd6" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="115" y1="110" x2="129" y2="108" stroke="#1d6fd6" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="115" y1="116" x2="129" y2="114" stroke="#1d6fd6" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Pita Lengkung & Semboyan TUT WURI HANDAYANI -->
+  <path d="M44,146 Q110,184 176,146 L168,166 Q110,198 52,166 Z" fill="#ffffff" stroke="#08306b" stroke-width="1.8" stroke-linejoin="round"/>
+  <text font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11.2" font-weight="800" fill="#08306b" letter-spacing="0.9" text-anchor="middle">
+    <textPath href="#twhArc" startOffset="50%">TUT WURI HANDAYANI</textPath>
+  </text>
+</svg>
+      </div>
+      <div class="splash-progress" aria-hidden="true">
+        <div class="splash-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Global (Aksi Dalam Aplikasi) -->
   <div id="global-loading" class="loading-overlay hidden">
     <div class="spinner"></div>
-    <div id="global-loading-text" class="small muted" style="font-weight:700;">Memuat data dari Supabase...</div>
+    <div id="global-loading-text" class="small muted" style="font-weight:700;">Memuat data...</div>
   </div>
 
   <!-- Toast Notification -->
@@ -54,16 +127,170 @@
   </section>
 
   <!-- ===================================================================
-       VIEW 1: LOGIN PIN (ANTI-KEDIP)
+       VIEW 1: LOGIN PIN SCENIC (GUNUNG / PANTAI — ANTI-KEDIP)
        =================================================================== -->
-  <section id="view-login" class="auth-screen hidden">
-    <div class="auth-card">
-      <div class="brand-mark" id="login-logo"></div>
-      <h1 class="auth-title">JurnalKu</h1>
+  <section id="view-login" class="auth-screen scenic-login theme-gunung hidden">
+    <!-- Tema 1: Pemandangan Gunung Matahari Terbit -->
+    <div class="scenic-bg scenic-gunung" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="scenic-svg">
+        <defs>
+          <linearGradient id="skyGunung" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b1026" />
+            <stop offset="24%" stop-color="#2e1f68" />
+            <stop offset="48%" stop-color="#9d174d" />
+            <stop offset="68%" stop-color="#ea580c" />
+            <stop offset="86%" stop-color="#f59e0b" />
+            <stop offset="100%" stop-color="#fef08a" />
+          </linearGradient>
+          <radialGradient id="sunGlowGunung" cx="50%" cy="62%" r="44%">
+            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.98" />
+            <stop offset="28%" stop-color="#fde047" stop-opacity="0.72" />
+            <stop offset="60%" stop-color="#fb923c" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="mtnLayer1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6d28d9" />
+            <stop offset="100%" stop-color="#31105f" />
+          </linearGradient>
+          <linearGradient id="mtnLayer2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f766e" />
+            <stop offset="100%" stop-color="#133a44" />
+          </linearGradient>
+          <linearGradient id="mtnLayer3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#065f46" />
+            <stop offset="100%" stop-color="#032b24" />
+          </linearGradient>
+          <linearGradient id="mtnLayer4" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#042f2e" />
+            <stop offset="100%" stop-color="#021817" />
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#skyGunung)" />
+        <rect width="1440" height="900" fill="url(#sunGlowGunung)" />
+        <!-- Bintang pagi di langit atas -->
+        <g fill="#ffffff" opacity="0.72">
+          <circle cx="145" cy="92" r="2.2" /><circle cx="290" cy="64" r="1.6" />
+          <circle cx="470" cy="128" r="2.4" /><circle cx="620" cy="70" r="1.5" />
+          <circle cx="885" cy="88" r="2" /><circle cx="1065" cy="134" r="2.3" />
+          <circle cx="1245" cy="76" r="1.9" /><circle cx="1360" cy="148" r="1.7" />
+        </g>
+        <!-- Matahari terbit cerah -->
+        <circle cx="720" cy="548" r="118" fill="#fef9c3" opacity="0.96" />
+        <circle cx="720" cy="548" r="145" fill="#fde047" opacity="0.26" />
+        <!-- Awan fajar melayang -->
+        <g class="scenic-clouds" fill="#fed7aa" opacity="0.34">
+          <ellipse cx="255" cy="250" rx="165" ry="30" />
+          <ellipse cx="330" cy="240" rx="95" ry="22" />
+          <ellipse cx="1170" cy="215" rx="185" ry="32" />
+          <ellipse cx="1075" cy="204" rx="100" ry="20" />
+          <ellipse cx="890" cy="335" rx="125" ry="22" />
+        </g>
+        <!-- Siluet burung fajar -->
+        <g fill="none" stroke="#3b0764" stroke-width="2.6" stroke-linecap="round" opacity="0.55">
+          <path d="M975 315 q10 -9 20 0 q10 -9 20 0" />
+          <path d="M1025 288 q8 -7 16 0 q8 -7 16 0" />
+          <path d="M935 340 q7 -6 14 0 q7 -6 14 0" />
+        </g>
+        <!-- Pegunungan 4 lapis dengan cahaya kabut -->
+        <path d="M0 635 L155 475 L330 560 L545 385 L750 515 L965 370 L1195 510 L1440 405 L1440 900 L0 900 Z" fill="url(#mtnLayer1)" opacity="0.88" />
+        <path d="M0 695 L220 515 L440 620 L690 465 L930 605 L1185 478 L1440 595 L1440 900 L0 900 Z" fill="url(#mtnLayer2)" opacity="0.95" />
+        <path d="M0 760 L265 620 L540 715 L830 595 L1135 710 L1440 615 L1440 900 L0 900 Z" fill="url(#mtnLayer3)" />
+        <path d="M0 835 Q360 765 720 825 T1440 795 L1440 900 L0 900 Z" fill="url(#mtnLayer4)" />
+        <!-- Siluet cemara di tepi bawah -->
+        <g fill="#021817">
+          <polygon points="78,865 98,775 118,865" />
+          <polygon points="122,875 148,748 174,875" />
+          <polygon points="184,882 204,792 224,882" />
+          <polygon points="1235,880 1258,782 1281,880" />
+          <polygon points="1285,872 1314,740 1343,872" />
+          <polygon points="1352,870 1372,785 1392,870" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Tema 2: Pemandangan Pantai Senja Tropis -->
+    <div class="scenic-bg scenic-pantai" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="scenic-svg">
+        <defs>
+          <linearGradient id="skyPantai" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284c7" />
+            <stop offset="28%" stop-color="#38bdf8" />
+            <stop offset="56%" stop-color="#fb7185" />
+            <stop offset="80%" stop-color="#fb923c" />
+            <stop offset="100%" stop-color="#fde047" />
+          </linearGradient>
+          <radialGradient id="sunGlowPantai" cx="50%" cy="56%" r="42%">
+            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95" />
+            <stop offset="35%" stop-color="#fde047" stop-opacity="0.6" />
+            <stop offset="100%" stop-color="#fb923c" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9" />
+            <stop offset="32%" stop-color="#0284c7" />
+            <stop offset="72%" stop-color="#0369a1" />
+            <stop offset="100%" stop-color="#082f49" />
+          </linearGradient>
+          <linearGradient id="sandGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7c2d12" />
+            <stop offset="100%" stop-color="#1e1b2e" />
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="560" fill="url(#skyPantai)" />
+        <rect width="1440" height="620" fill="url(#sunGlowPantai)" />
+        <!-- Awan tropis -->
+        <g class="scenic-clouds" fill="#fff7ed" opacity="0.48">
+          <ellipse cx="265" cy="185" rx="150" ry="26" />
+          <ellipse cx="330" cy="175" rx="85" ry="20" />
+          <ellipse cx="1140" cy="165" rx="175" ry="28" />
+          <ellipse cx="1225" cy="155" rx="95" ry="20" />
+        </g>
+        <!-- Matahari senja di cakrawala -->
+        <circle cx="720" cy="518" r="112" fill="#fef08a" opacity="0.96" />
+        <!-- Lautan -->
+        <rect y="540" width="1440" height="360" fill="url(#oceanGrad)" />
+        <!-- Pantulan kilau emas di laut -->
+        <g class="scenic-shimmer">
+          <ellipse cx="720" cy="562" rx="220" ry="16" fill="#fef08a" opacity="0.68" />
+          <ellipse cx="720" cy="596" rx="165" ry="12" fill="#fde68a" opacity="0.52" />
+          <ellipse cx="720" cy="632" rx="120" ry="9" fill="#fed7aa" opacity="0.42" />
+          <ellipse cx="720" cy="670" rx="82" ry="7" fill="#fed7aa" opacity="0.3" />
+        </g>
+        <!-- Ombak lembut -->
+        <path d="M0 685 Q240 660 480 685 T960 685 T1440 685 L1440 900 L0 900 Z" fill="#0c4a6e" opacity="0.55" />
+        <!-- Pulau jauh -->
+        <path d="M0 546 Q175 470 365 546 Z" fill="#1e293b" opacity="0.7" />
+        <path d="M1070 546 Q1265 480 1440 546 Z" fill="#1e293b" opacity="0.72" />
+        <!-- Garis pantai -->
+        <path d="M0 770 Q420 715 860 778 T1440 740 L1440 900 L0 900 Z" fill="url(#sandGrad)" />
+        <!-- Siluet Pohon Kelapa Kiri -->
+        <g fill="#0f172a">
+          <path d="M88 860 Q125 690 198 525 L214 532 Q150 695 120 865 Z" />
+          <path d="M204 528 Q128 492 72 548 Q138 525 204 528 Z" />
+          <path d="M204 528 Q145 452 94 456 Q155 480 204 528 Z" />
+          <path d="M204 528 Q226 446 286 456 Q234 482 204 528 Z" />
+          <path d="M204 528 Q276 492 326 552 Q264 522 204 528 Z" />
+          <path d="M204 528 Q232 558 258 612 Q220 572 204 528 Z" />
+        </g>
+        <!-- Siluet Pohon Kelapa Kanan -->
+        <g fill="#0f172a">
+          <path d="M1355 860 Q1315 680 1242 518 L1226 525 Q1290 688 1322 865 Z" />
+          <path d="M1236 522 Q1312 486 1368 542 Q1302 518 1236 522 Z" />
+          <path d="M1236 522 Q1295 446 1346 450 Q1285 474 1236 522 Z" />
+          <path d="M1236 522 Q1214 440 1154 450 Q1206 476 1236 522 Z" />
+          <path d="M1236 522 Q1164 486 1114 546 Q1176 516 1236 522 Z" />
+          <path d="M1236 522 Q1208 552 1182 606 Q1220 566 1236 522 Z" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Kartu Login Glassmorphism -->
+    <div class="auth-card scenic-card">
+      <div class="brand-mark scenic-brand" id="login-logo"></div>
+      <h1 class="auth-title" id="login-app-title">JurnalKu</h1>
       <p class="auth-sub" id="login-school-subtitle">Manajemen Mengajar, Presensi &amp; Leger Nilai</p>
       <div class="auth-period-pill" id="login-period-pill"></div>
 
-      <div class="field" style="text-align:left; margin-bottom:6px;">
+      <div class="field" style="text-align:left; margin-bottom:8px;">
         <label for="login-guru-select" id="login-guru-label">Pilih Guru (Opsional)</label>
         <select id="login-guru-select" class="select">
           <option value="">-- Deteksi Otomatis dari PIN --</option>
@@ -91,10 +318,6 @@
         <button type="button" class="pin-key fn" data-action="clear">Hapus</button>
         <button type="button" class="pin-key" data-digit="0">0</button>
         <button type="button" class="pin-key fn" data-action="back">⌫</button>
-      </div>
-
-      <div style="margin-top:18px; display:flex; justify-content:center; gap:10px;">
-        <button type="button" id="btn-edit-config" class="btn btn-sm"></button>
       </div>
     </div>
   </section>
@@ -254,7 +477,7 @@
                   <span class="jurnal-section-title-left" id="j-sec-kegiatan-title">Uraian Pembelajaran &amp; Refleksi</span>
                 </div>
                 <div class="field">
-                  <label for="j-materi-ringkas">Topik / Materi Pokok Hari Ini</label>
+                  <label for="j-materi-ringkas">Topik / Materi Pokok Hari Ini <span class="auto-tp-pill">Otomatis dari TP terpilih</span></label>
                   <input type="text" id="j-materi-ringkas" class="input" placeholder="Contoh: Teknik dasar passing bola voli / Pengenalan algoritma flowchart" />
                 </div>
                 <div class="field">
@@ -326,9 +549,9 @@
   <div id="modal-root" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
 
   <!-- Skrip Modular Aplikasi (v2 cache-busted) -->
-  <script src="js/config.js?v=2"></script>
-  <script src="js/icons.js?v=2"></script>
-  <script src="js/api.js?v=2"></script>
-  <script src="js/app.js?v=2"></script>
+  <script src="js/config.js?v=3"></script>
+  <script src="js/icons.js?v=3"></script>
+  <script src="js/api.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
 </body>
 </html>
