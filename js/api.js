@@ -1,5 +1,5 @@
 /**
- * LAYER API SUPABASE JURNALKU v2
+ * LAYER API SUPABASE JURNALKU v3
  */
 (function () {
   const LS_OVERRIDE_KEY = 'jurnalku_supabase_override';
@@ -78,7 +78,9 @@
         await db().from('pengaturan_sekolah').select('*').eq('id', 1).maybeSingle(),
         'pengaturan sekolah'
       );
-      return data || {
+      let localPrefs = {};
+      try { localPrefs = JSON.parse(localStorage.getItem('jurnalku_brand_prefs') || '{}'); } catch (_) {}
+      const baseCfg = data || {
         id: 1,
         nama_sekolah: 'SMP Negeri Anda',
         kepala_sekolah: '',
@@ -87,13 +89,29 @@
         tahun_ajaran_aktif: '2026/2027',
         semester_aktif: 'Ganjil'
       };
+      return {
+        ...baseCfg,
+        logo_url: (baseCfg.logo_url !== undefined && baseCfg.logo_url !== null) ? baseCfg.logo_url : (localPrefs.logo_url || ''),
+        tema_login: baseCfg.tema_login || localPrefs.tema_login || 'gunung'
+      };
     },
 
     async savePengaturan(payload) {
-      return unwrap(
-        await db().from('pengaturan_sekolah').upsert({ id: 1, ...payload, updated_at: new Date().toISOString() }).select().single(),
-        'simpan pengaturan sekolah'
-      );
+      try {
+        localStorage.setItem('jurnalku_brand_prefs', JSON.stringify({
+          logo_url: payload.logo_url || '',
+          tema_login: payload.tema_login || 'gunung'
+        }));
+      } catch (_) {}
+      const fullPayload = { id: 1, ...payload, updated_at: new Date().toISOString() };
+      let res = await db().from('pengaturan_sekolah').upsert(fullPayload).select().single();
+      if (res.error && /column|schema cache|logo_url|tema_login/i.test(res.error.message || '')) {
+        const { logo_url, tema_login, ...fallbackPayload } = fullPayload;
+        res = await db().from('pengaturan_sekolah').upsert(fallbackPayload).select().single();
+        const saved = unwrap(res, 'simpan pengaturan sekolah');
+        return { ...saved, logo_url: logo_url || '', tema_login: tema_login || 'gunung', _brandLocalOnly: true };
+      }
+      return unwrap(res, 'simpan pengaturan sekolah');
     },
 
     async getGuruPublik() {

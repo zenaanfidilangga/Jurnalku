@@ -1,5 +1,5 @@
 /**
- * JURNALKU v2 — Aplikasi Utama (Modular Vanilla JS + Supabase)
+ * JURNALKU v3 — Aplikasi Utama (Modular Vanilla JS + Supabase)
  * Desain kaya ikon, tema adaptif per mapel, anti-kedip PIN & Presensi,
  * Split-view 35:65 Desktop & Segmented Switch Mobile.
  */
@@ -102,6 +102,87 @@
     $('global-loading').classList.add('hidden');
   }
 
+  const DEFAULT_LOGO_DATA_URI = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='55%25' stop-color='%230d9488'/%3E%3Cstop offset='100%25' stop-color='%230f4c5c'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fef08a'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='30' fill='url(%23bg)'/%3E%3Crect x='6' y='6' width='116' height='116' rx='25' fill='none' stroke='%23ffffff' stroke-opacity='0.24' stroke-width='2.5'/%3E%3Cpath d='M30 36c0-5 4-9 9-9h21c6 0 11 4 12 9 1-5 6-9 12-9h15c5 0 9 4 9 9v52c0 4-3 7-7 7H78c-6 0-11 3-14 7-3-4-8-7-14-7H37c-4 0-7-3-7-7V36z' fill='%23ffffff' fill-opacity='0.14' stroke='%23ffffff' stroke-width='5' stroke-linejoin='round'/%3E%3Cline x1='64' y1='35' x2='64' y2='99' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M42 50h13M42 62h13M42 74h10' stroke='%23d1fae5' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M75 50h14M75 62h14' stroke='%23fef08a' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M84 74l4 8 9 1-6.5 6 1.5 9-8-4.5-8 4.5 1.5-9-6.5-6 9-1z' fill='url(%23gold)'/%3E%3C/svg%3E";
+  const BRAND_PREFS_KEY = 'jurnalku_brand_prefs';
+
+  function getBrandPrefs() {
+    let cached = {};
+    try { cached = JSON.parse(localStorage.getItem(BRAND_PREFS_KEY) || '{}'); } catch (_) {}
+    const cfg = state.pengaturan || {};
+    const logoUrl = (cfg.logo_url !== undefined && cfg.logo_url !== null && cfg.logo_url !== '')
+      ? String(cfg.logo_url).trim()
+      : (cached.logo_url || '');
+    const temaLogin = (cfg.tema_login || cached.tema_login || 'gunung').trim();
+    return { logoUrl, temaLogin };
+  }
+
+  function applyBrandingAndTheme() {
+    const { logoUrl, temaLogin } = getBrandPrefs();
+    const activeSrc = logoUrl || DEFAULT_LOGO_DATA_URI;
+
+    const fav = $('app-favicon');
+    if (fav) fav.href = activeSrc;
+    const appleFav = $('app-apple-icon');
+    if (appleFav) appleFav.href = activeSrc;
+
+    const imgHtml = `<img src="${activeSrc}" alt="Logo Aplikasi" />`;
+    const loginLogo = $('login-logo');
+    if (loginLogo) {
+      loginLogo.innerHTML = imgHtml;
+      loginLogo.classList.toggle('has-custom-logo', Boolean(logoUrl));
+    }
+    const topbarLogo = $('topbar-logo');
+    if (topbarLogo) {
+      topbarLogo.innerHTML = imgHtml;
+      topbarLogo.classList.toggle('has-custom-logo', Boolean(logoUrl));
+    }
+
+    const loginView = $('view-login');
+    if (loginView) {
+      loginView.classList.remove('theme-gunung', 'theme-pantai');
+      loginView.classList.add(temaLogin === 'pantai' ? 'theme-pantai' : 'theme-gunung');
+    }
+  }
+
+  function hideSplashScreen(minElapsedMs = 420) {
+    const splash = $('splash-screen');
+    if (!splash) return;
+    const elapsed = Date.now() - (window.__jurnalkuBootStart || Date.now());
+    const wait = Math.max(0, minElapsedMs - elapsed);
+    setTimeout(() => {
+      splash.classList.add('fade-out');
+      setTimeout(() => splash.classList.add('hidden'), 460);
+    }, wait);
+  }
+
+  function compressLogoFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error('File gambar tidak ditemukan.'));
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Gagal membaca file logo.'));
+      reader.onload = () => {
+        if (file.type === 'image/svg+xml' && String(reader.result).length < 120000) {
+          return resolve(reader.result);
+        }
+        const img = new Image();
+        img.onerror = () => reject(new Error('Format gambar tidak didukung. Gunakan PNG, JPG, atau WEBP.'));
+        img.onload = () => {
+          const maxDim = 256;
+          const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/png'));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function toast(msg, type = 'info') {
     const el = document.createElement('div');
     el.className = `toast ${type}`;
@@ -132,10 +213,8 @@
 
   function hydrateStaticIcons() {
     $('setup-logo').innerHTML = icon('database', 'icon-lg');
-    $('login-logo').innerHTML = icon('book', 'icon-lg');
-    $('topbar-logo').innerHTML = icon('book', 'icon-md');
+    applyBrandingAndTheme();
     $('login-guru-label').innerHTML = `${icon('users', 'icon-sm')} Pilih Guru (Opsional)`;
-    $('btn-edit-config').innerHTML = `${icon('settings', 'icon-sm')} Ubah Koneksi Supabase`;
     $('btn-open-settings').innerHTML = `${icon('settings', 'icon-sm')} Pengaturan Data`;
     $('btn-logout').innerHTML = `${icon('logout', 'icon-sm')} Keluar`;
     $('btn-back-to-mapel').innerHTML = `${icon('back', 'icon-sm')} Daftar Mapel`;
@@ -167,6 +246,7 @@
   // BOOTSTRAP & SESI LOGIN
   // =========================================================================
   async function boot() {
+    window.__jurnalkuBootStart = Date.now();
     hydrateStaticIcons();
     bindGlobalEvents();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -175,33 +255,35 @@
 
     if (!API.isConfigured()) {
       openSetupView();
+      hideSplashScreen(350);
       return;
     }
 
     try {
       API.initClient();
-      showLoading('Menghubungkan ke Supabase...');
       const [pengaturan, guruList] = await Promise.all([
         API.getPengaturan(),
         API.getGuruPublik()
       ]);
       state.pengaturan = pengaturan;
       state.guruList = guruList;
+      applyBrandingAndTheme();
       renderLoginMetadata();
 
       const saved = loadSavedSession();
       if (saved && guruList.some((g) => g.id === saved.id && g.aktif)) {
         state.currentUser = saved;
-        await enterDashboard();
+        await enterDashboard(true);
       } else {
         clearSavedSession();
         setView('login');
       }
     } catch (err) {
-      toast(err.message || 'Gagal terhubung ke Supabase.', 'error');
+      toast(err.message || 'Gagal memuat data awal. Periksa koneksi internet Anda.', 'error');
       openSetupView();
     } finally {
       hideLoading();
+      hideSplashScreen(480);
     }
   }
 
@@ -304,8 +386,9 @@
   // =========================================================================
   // DASHBOARD MAPEL & PILIH KELAS (KAYA IKON & HERO BANNER)
   // =========================================================================
-  async function enterDashboard() {
-    showLoading('Memuat jadwal & kelas Anda...');
+  async function enterDashboard(silentSplash = false) {
+    if (!silentSplash) showLoading('Memuat jadwal & kelas Anda...');
+    applyBrandingAndTheme();
     try {
       const p = state.pengaturan;
       $('topbar-school').textContent = p.nama_sekolah || 'JurnalKu';
@@ -838,6 +921,9 @@
     $('j-catatan').value = sesi.catatan || '';
     $('jurnal-save-status').textContent = `Pertemuan ${sesi.pertemuan_ke} • Siap disimpan`;
     renderTPChecklist();
+    if (!$('j-materi-ringkas').value.trim() && state.tpCheckedSet.size > 0) {
+      syncMateriPokokFromSelectedTP();
+    }
   }
 
   function renderTPChecklist() {
@@ -881,8 +967,24 @@
         if (cb.checked) state.tpCheckedSet.add(tpId);
         else state.tpCheckedSet.delete(tpId);
         cb.closest('.tp-check-item').classList.toggle('checked', cb.checked);
+        syncMateriPokokFromSelectedTP();
       });
     });
+  }
+
+  function syncMateriPokokFromSelectedTP() {
+    const selectedMateriTitles = [];
+    (state.materiList || []).forEach((m) => {
+      const tps = m.tujuan_pembelajaran || [];
+      const hasChecked = tps.some((tp) => state.tpCheckedSet.has(tp.id));
+      if (hasChecked && m.judul && !selectedMateriTitles.includes(m.judul)) {
+        selectedMateriTitles.push(m.judul);
+      }
+    });
+    const inputEl = $('j-materi-ringkas');
+    if (inputEl) {
+      inputEl.value = selectedMateriTitles.join('; ');
+    }
   }
 
   async function saveActiveSesi() {
@@ -911,7 +1013,7 @@
       sesi.presensi = presensiRows;
       $('jurnal-save-status').textContent = `Tersimpan (${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})`;
       renderSessionNav();
-      toast(`Pertemuan ${sesi.pertemuan_ke} berhasil disimpan ke Supabase.`, 'success');
+      toast(`Pertemuan ${sesi.pertemuan_ke} berhasil disimpan.`, 'success');
     } catch (err) {
       toast(err.message, 'error');
     } finally {
@@ -1382,7 +1484,7 @@
   async function saveLegerChanges() {
     const rows = Object.values(state.nilaiDirty);
     if (!rows.length) return;
-    showLoading(`Menyimpan ${rows.length} nilai ke Supabase...`);
+    showLoading(`Menyimpan ${rows.length} nilai...`);
     try {
       await API.upsertNilaiBatch(rows);
       state.nilaiDirty = {};
@@ -1534,7 +1636,7 @@
         });
         closeModal();
         renderLegerTab();
-        toast(`Berhasil membaca ${matched} sel nilai. Klik Simpan Leger untuk menyimpan ke Supabase.`, 'success');
+        toast(`Berhasil membaca ${matched} sel nilai. Klik Simpan Leger untuk menyimpan.`, 'success');
       } catch (err) {
         toast('Gagal membaca file Excel: ' + err.message, 'error');
       }
@@ -1591,8 +1693,13 @@
 
     $('print-sheet').innerHTML = `
       <div class="print-kop">
-        <h2>Jurnal Mengajar &amp; Presensi Harian Guru</h2>
-        <p>${esc(cfg.nama_sekolah)} — Tahun Ajaran ${esc(p.tahun_ajaran)} • Semester ${esc(p.semester)}</p>
+        <div class="print-kop-wrap">
+          ${cfg.logo_url ? `<img src="${esc(cfg.logo_url)}" alt="Logo Sekolah" class="print-kop-logo" />` : ''}
+          <div class="print-kop-text">
+            <h2>Jurnal Mengajar &amp; Presensi Harian Guru</h2>
+            <p>${esc(cfg.nama_sekolah)} — Tahun Ajaran ${esc(p.tahun_ajaran)} • Semester ${esc(p.semester)}</p>
+          </div>
+        </div>
       </div>
       <div class="print-meta">
         <div><strong>Mata Pelajaran:</strong> ${esc(p.mapel.nama)} (${esc(p.mapel.kode)})</div>
@@ -1881,7 +1988,43 @@
                 </select>
               </div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" id="btn-save-cfg">${icon('save', 'icon-sm')} Simpan Profil Sekolah</button>
+
+            <div class="field" style="margin-top:6px;">
+              <label>Logo Sekolah / Aplikasi (Tampil di Tab Browser, Login, Header &amp; Kop Cetak)</label>
+              <div class="brand-setting-row">
+                <div class="logo-preview-box" id="cfg-logo-preview">
+                  <img src="${esc(cfg.logo_url || DEFAULT_LOGO_DATA_URI)}" alt="Preview Logo" />
+                </div>
+                <div style="flex:1; min-width:210px; display:flex; flex-direction:column; gap:7px;">
+                  <input type="file" id="cfg-logo-file" class="input" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                  <input type="hidden" id="cfg-logo-url" value="${esc(cfg.logo_url || '')}" />
+                  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm btn-soft" id="btn-reset-logo">Gunakan Logo Bawaan</button>
+                    <span class="small muted">Disarankan PNG transparan / persegi.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cfg-tema-login">Tema Pemandangan Halaman Login</label>
+              <select id="cfg-tema-login" class="select" style="display:none;">
+                <option value="gunung" ${(cfg.tema_login || 'gunung') === 'gunung' ? 'selected' : ''}>Gunung Matahari Terbit</option>
+                <option value="pantai" ${cfg.tema_login === 'pantai' ? 'selected' : ''}>Pantai Senja Tropis</option>
+              </select>
+              <div class="tema-preview-chips" id="cfg-tema-picker">
+                <button type="button" class="tema-opt-card ${(cfg.tema_login || 'gunung') === 'gunung' ? 'active' : ''}" data-tema-opt="gunung">
+                  <span class="tema-swatch gunung"></span>
+                  <span>Gunung Matahari Terbit</span>
+                </button>
+                <button type="button" class="tema-opt-card ${cfg.tema_login === 'pantai' ? 'active' : ''}" data-tema-opt="pantai">
+                  <span class="tema-swatch pantai"></span>
+                  <span>Pantai Senja Tropis</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-cfg">${icon('save', 'icon-sm')} Simpan Profil &amp; Tampilan</button>
           </div>
 
           <div class="card" style="padding:15px; margin-bottom:16px;">
@@ -2175,17 +2318,60 @@
 
       // Bind Guru & Sekolah
       if (state.settingsTab === 'guru') {
+        const logoFileInput = $('cfg-logo-file');
+        if (logoFileInput) {
+          logoFileInput.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+              const dataUri = await compressLogoFile(file);
+              $('cfg-logo-url').value = dataUri;
+              $('cfg-logo-preview').innerHTML = `<img src="${dataUri}" alt="Preview Logo" />`;
+              toast('Logo siap. Klik Simpan Profil & Tampilan untuk menerapkan.', 'info');
+            } catch (err) {
+              toast(err.message, 'error');
+            }
+          });
+        }
+        const resetLogoBtn = $('btn-reset-logo');
+        if (resetLogoBtn) {
+          resetLogoBtn.addEventListener('click', () => {
+            $('cfg-logo-url').value = '';
+            if (logoFileInput) logoFileInput.value = '';
+            $('cfg-logo-preview').innerHTML = `<img src="${DEFAULT_LOGO_DATA_URI}" alt="Logo Bawaan" />`;
+            toast('Logo dikembalikan ke bawaan. Klik Simpan untuk menerapkan.', 'info');
+          });
+        }
+        root.querySelectorAll('[data-tema-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.getAttribute('data-tema-opt');
+            $('cfg-tema-login').value = val;
+            root.querySelectorAll('[data-tema-opt]').forEach((b) => b.classList.toggle('active', b === btn));
+          });
+        });
+
         $('btn-save-cfg').addEventListener('click', async () => {
           try {
-            state.pengaturan = await API.savePengaturan({
+            const saved = await API.savePengaturan({
               nama_sekolah: $('cfg-sekolah').value.trim() || 'SMP Negeri Anda',
               kota: $('cfg-kota').value.trim(),
               kepala_sekolah: $('cfg-kepsek').value.trim(),
               nip_kepsek: $('cfg-nip-kepsek').value.trim(),
               tahun_ajaran_aktif: $('cfg-ta').value.trim() || '2026/2027',
-              semester_aktif: $('cfg-sem').value
+              semester_aktif: $('cfg-sem').value,
+              logo_url: $('cfg-logo-url').value.trim(),
+              tema_login: $('cfg-tema-login').value || 'gunung'
             });
-            toast('Profil sekolah & periode aktif disimpan.', 'success');
+            state.pengaturan = saved;
+            applyBrandingAndTheme();
+            renderLoginMetadata();
+            if ($('topbar-school')) $('topbar-school').textContent = saved.nama_sekolah || 'JurnalKu';
+            if ($('topbar-period')) $('topbar-period').textContent = `TA ${saved.tahun_ajaran_aktif} • Semester ${saved.semester_aktif}`;
+            if (saved._brandLocalOnly) {
+              toast('Profil disimpan. Logo & tema tersimpan di perangkat ini (jalankan SQL migrasi v3 di Supabase agar sinkron semua perangkat).', 'info');
+            } else {
+              toast('Profil sekolah, logo & tema login berhasil disimpan.', 'success');
+            }
             renderSettingsModal();
           } catch (err) { toast(err.message, 'error'); }
         });
@@ -2276,7 +2462,10 @@
   // =========================================================================
   // GLOBAL EVENT BINDINGS
   // =========================================================================
+  let globalEventsBound = false;
   function bindGlobalEvents() {
+    if (globalEventsBound) return;
+    globalEventsBound = true;
     $('btn-save-setup').addEventListener('click', () => {
       const url = $('setup-url').value.trim();
       const key = $('setup-key').value.trim();
@@ -2287,7 +2476,6 @@
       boot();
     });
 
-    $('btn-edit-config').addEventListener('click', openSetupView);
 
     $('pin-pad').addEventListener('click', (e) => {
       const btn = e.target.closest('.pin-key');
