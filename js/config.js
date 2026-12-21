@@ -6,7 +6,7 @@
  * ============================================================
  */
 window.JURNALKU_CONFIG = {
-  SUPABASE_URL: 'MASUKKAN_SUPABASE_URL_ANDA_DI_SINI',
-  SUPABASE_ANON_KEY: 'MASUKKAN_SUPABASE_ANON_KEY_ANDA_DI_SINI',
+  SUPABASE_URL: 'https://xfuongmrggucikmsqebg.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_skwIYGG31XVSC2IvG8-wJQ_wZg9vRUE',
   SESSION_HOURS: 12 // Durasi sesi login PIN di perangkat (jam)
 };
