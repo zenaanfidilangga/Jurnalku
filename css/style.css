@@ -822,3 +822,339 @@ button { cursor: pointer; }
   }
   .print-table tr { page-break-inside: avoid; }
 }
+
+/* =====================================================================
+   JURNALKU v3 — SPLASH TUT WURI HANDAYANI, LOGIN SCENIC & BRANDING LOGO
+   ===================================================================== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 80% 82%, rgba(250, 204, 21, 0.22) 0%, transparent 46%),
+    linear-gradient(155deg, #071936 0%, #0d3b7a 52%, #0a4f5c 100%);
+  overflow: hidden;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.splash-screen.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+.splash-orb-1 {
+  width: 340px; height: 340px;
+  top: -90px; left: -80px;
+  background: #38bdf8;
+  animation: splashFloat 6s ease-in-out infinite alternate;
+}
+.splash-orb-2 {
+  width: 300px; height: 300px;
+  bottom: -80px; right: -70px;
+  background: #facc15;
+  animation: splashFloat 7s ease-in-out infinite alternate-reverse;
+}
+@keyframes splashFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(22px, -18px) scale(1.08); }
+}
+.splash-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.splash-emblem-wrap {
+  width: 158px;
+  height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 36px;
+  background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 70%);
+  box-shadow: 0 0 60px rgba(56, 189, 248, 0.35), 0 18px 40px rgba(2, 12, 30, 0.45);
+  animation: emblemPulse 2.2s ease-in-out infinite;
+}
+.splash-emblem-svg {
+  width: 138px;
+  height: 138px;
+  display: block;
+}
+@keyframes emblemPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.24)); }
+  50% { transform: scale(1.045); filter: drop-shadow(0 0 26px rgba(250, 204, 21, 0.48)); }
+}
+.splash-progress {
+  width: 148px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+}
+.splash-progress-bar {
+  width: 48%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #fde047, #34d399);
+  animation: splashBarSlide 1.25s ease-in-out infinite;
+}
+@keyframes splashBarSlide {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(250%); }
+}
+
+/* ================= LOGIN SCENIC (GUNUNG / PANTAI) ================= */
+.scenic-login {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #0b1026;
+}
+.scenic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: none;
+}
+.scenic-login.theme-gunung .scenic-gunung { display: block; }
+.scenic-login.theme-pantai .scenic-pantai { display: block; }
+
+.scenic-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.scenic-clouds {
+  animation: driftClouds 26s ease-in-out infinite alternate;
+}
+@keyframes driftClouds {
+  from { transform: translateX(-28px); }
+  to { transform: translateX(34px); }
+}
+.scenic-shimmer {
+  animation: seaShimmer 4.5s ease-in-out infinite alternate;
+}
+@keyframes seaShimmer {
+  from { opacity: 0.72; transform: scaleX(0.98); transform-origin: 720px 600px; }
+  to { opacity: 1; transform: scaleX(1.04); transform-origin: 720px 600px; }
+}
+
+.scenic-card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 416px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 28px;
+  padding: 28px 24px 24px;
+  box-shadow:
+    0 26px 65px rgba(8, 15, 35, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+}
+.scenic-card::before {
+  height: 5px;
+  background: linear-gradient(90deg, #10b981, #f59e0b, #ec4899, #0ea5e9);
+}
+.scenic-brand {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 12px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #10b981, #0f766e);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 30px rgba(15, 118, 110, 0.38), 0 0 0 4px rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+  padding: 4px;
+}
+.scenic-brand.has-custom-logo {
+  background: #ffffff;
+  padding: 6px;
+}
+.scenic-brand img,
+.topbar-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 14px;
+}
+.topbar-logo {
+  overflow: hidden;
+  padding: 2px;
+}
+.topbar-logo.has-custom-logo {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 3px;
+}
+.topbar-logo img {
+  border-radius: 8px;
+}
+
+.scenic-card .auth-title {
+  color: #0f172a;
+  font-size: 24px;
+  letter-spacing: -0.4px;
+}
+.scenic-card .auth-sub {
+  color: #334155;
+  font-weight: 600;
+}
+.scenic-card .auth-period-pill {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.16));
+  color: #0f5132;
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  font-weight: 700;
+}
+.scenic-card .select {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.14);
+}
+.scenic-card .pin-dot {
+  border-color: rgba(15, 118, 110, 0.42);
+  background: rgba(255, 255, 255, 0.75);
+}
+.scenic-card .pin-dot.filled {
+  background: linear-gradient(135deg, #10b981, #0f766e);
+  border-color: #0f766e;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.22);
+}
+.scenic-card .pin-key {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.scenic-card .pin-key:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 118, 110, 0.2);
+}
+.scenic-card .pin-key:active {
+  transform: scale(0.95);
+}
+.scenic-card .pin-key.fn {
+  background: rgba(241, 245, 249, 0.9);
+  color: #334155;
+}
+
+/* Badge petunjuk auto-materi di Jurnal */
+.auto-tp-pill {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #e6f4ee;
+  color: #1f684e;
+  vertical-align: middle;
+}
+
+/* Pengaturan Logo & Tema */
+.brand-setting-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+.logo-preview-box {
+  width: 68px;
+  height: 68px;
+  border-radius: 16px;
+  border: 1.5px dashed #b8cabf;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 5px;
+}
+.logo-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 10px;
+}
+.tema-preview-chips {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+.tema-opt-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tema-opt-card.active {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(47, 107, 85, 0.15);
+}
+.tema-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.tema-swatch.gunung {
+  background: linear-gradient(160deg, #312e81 0%, #be185d 45%, #f97316 78%, #065f46 100%);
+}
+.tema-swatch.pantai {
+  background: linear-gradient(160deg, #0284c7 0%, #fb7185 45%, #fde047 68%, #0369a1 100%);
+}
+
+/* Kop Cetak dengan Logo */
+.print-kop-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.print-kop-logo {
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.print-kop-text {
+  text-align: center;
+}
